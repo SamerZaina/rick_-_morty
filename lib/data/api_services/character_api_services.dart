@@ -1,10 +1,10 @@
 import 'package:breaking_series/constant/strings.dart';
 import 'package:dio/dio.dart' ;
 
-class CharactersApiSerrvices {
+class CharactersApiServices {
   late Dio dio ;
 
-  CharactersApiSerrvices(){
+  CharactersApiServices(){
     BaseOptions options = BaseOptions(
       baseUrl: baseUrl,
       receiveDataWhenStatusError: true ,
