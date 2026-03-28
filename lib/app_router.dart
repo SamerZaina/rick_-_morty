@@ -8,6 +8,9 @@ class AppRouter{
         // we write charactersScreen from constant class instead of "/" , so more clear and understandable .  
         case charactersScreen :
             return MaterialPageRoute(builder: (_) => CharactersScreen() );
+
+        case characterDetails :
+          return MaterialPageRoute(builder: (_) => CharactersScreen() );
       }
   }
 }

@@ -4,5 +4,6 @@
 
 
 // Router Parts 
-final String baseUrl  = "https://www.breakingbadapi.com/api/" ;
+final String baseUrl  = "https://rickandmortyapi.com/api" ;
 const  charactersScreen = "/";
+const characterDetails = "/character_details";
