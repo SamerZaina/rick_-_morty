@@ -1,6 +1,8 @@
 import 'package:breaking_series/constant/strings.dart';
 import 'package:dio/dio.dart' ;
 
+import '../models/character.dart';
+
 class CharactersApiServices {
   late Dio dio ;
 
@@ -16,14 +18,14 @@ class CharactersApiServices {
   }
 
 
-  Future<List<dynamic>> getAllCharacters() async {
+  Future<CharacterResponse> getAllCharacters() async {
     try{
       Response response = await dio.get('character');
       print(response.data.toString());
-      return response.data ;
+      return CharacterResponse.fromJson(response.data);
   }catch(e){
       print(e.toString());
-      return [];
+      return CharacterResponse(character: []);
   }
 }
 

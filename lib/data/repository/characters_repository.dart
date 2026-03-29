@@ -1,5 +1,5 @@
 import 'package:breaking_series/data/api_services/character_api_services.dart';
-import 'package:breaking_series/data/models/characters.dart';
+import 'package:breaking_series/data/models/character.dart';
 
 // In this class we store the response that give all charters
 
@@ -12,9 +12,11 @@ class CharactersRepository {
 
   // This method for getAllCharacter , and make map between every char and it's
   // information , and return list of character ( ready to display in UI )
-  Future<List<dynamic>> getAllCharacters() async {
-    final character = await CharactersApiServices().getAllCharacters() ;
+  Future<List<Character>> getAllCharacters() async {
+    final response = await CharactersApiServices().getAllCharacters() ;
 
-    return character.map((character) => Characters.fromJson(character)).toList();
+    // here we make the map fromJson to dart (to list of character)
+    return response.character ?? [];
   }
 }
+
