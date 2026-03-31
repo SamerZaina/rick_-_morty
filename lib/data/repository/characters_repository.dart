@@ -13,7 +13,7 @@ class CharactersRepository {
   // This method for getAllCharacter , and make map between every char and it's
   // information , and return list of character ( ready to display in UI )
   Future<List<Character>> getAllCharacters() async {
-    final response = await CharactersApiServices().getAllCharacters() ;
+    final response = await charactersApiServices.getAllCharacters() ;
 
     // here we make the map fromJson to dart (to list of character)
     return response.character ?? [];

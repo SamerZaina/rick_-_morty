@@ -16,13 +16,15 @@ class CharactersScreen extends StatefulWidget {
 class _CharactersScreenState extends State<CharactersScreen> {
 
   @override
-  void initState() {
+   void initState()  {
     // TODO: implement initState
     super.initState();
     // We need the BlocProvider that the current context known it
     // which it's child of it , so it know it as we talk before .
     // we just trigger loading
-    BlocProvider.of<CharactersCubit>(context).getAllCharacter();
+    Future.microtask(() {
+      context.read<CharactersCubit>().getAllCharacter();
+    });
   }
 
   @override
@@ -51,6 +53,11 @@ class _CharactersScreenState extends State<CharactersScreen> {
                 // we give it the value of List (state).characters ,which the
                 // state has it as we learn before .
                 final allCharacters = (state).characters ;
+                if (allCharacters.isEmpty) {
+                  return Center(
+                    child: Text("No Characters Found"),
+                  );
+                }
                 return SingleChildScrollView(
                   child: Container(
                     color: ProjectColor.secondColor,
@@ -81,7 +88,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Image.asset('assets/images/noInternet.png') ,
+                      Image.asset('assets/images/noInternet.png',) ,
                       Text("No Connection" ,
                         style: TextStyle(
                             fontSize: 24,

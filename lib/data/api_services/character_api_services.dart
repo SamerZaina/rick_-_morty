@@ -19,6 +19,7 @@ class CharactersApiServices {
 
 
   Future<CharacterResponse> getAllCharacters() async {
+
     try{
       Response response = await dio.get('character');
       print(response.data.toString());
@@ -27,6 +28,7 @@ class CharactersApiServices {
       print(e.toString());
       return CharacterResponse(character: []);
   }
+    print("REQUEST URL: ${dio.options.baseUrl}character");
 }
 
 
