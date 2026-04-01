@@ -7,6 +7,7 @@ class CharactersApiServices {
   late Dio dio ;
 
   CharactersApiServices(){
+
     BaseOptions options = BaseOptions(
       baseUrl: baseUrl,
       receiveDataWhenStatusError: true ,
@@ -18,9 +19,11 @@ class CharactersApiServices {
   }
 
 
+  // This api call (get) get all character from the site .
   Future<CharacterResponse> getAllCharacters() async {
 
     try{
+      // the baseUrl is known , so gust we add the endpoint .
       Response response = await dio.get('character');
       print(response.data.toString());
       return CharacterResponse.fromJson(response.data);

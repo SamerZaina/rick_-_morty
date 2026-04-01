@@ -35,12 +35,16 @@ class CharacterItem extends StatelessWidget {
 
       ),
 
+
         footer: Container(
           width: double.infinity,
           padding: EdgeInsets.symmetric(
               horizontal: 15,
           vertical: 10),
-          color: ProjectColor.thirdColor,
+          //Note : Flutter stop withOpacity(double value between 0.0 -> 1.0)
+          // Instead , it use withValues(alpha: 0.2 , red ,green , blue) , which
+          // provide more control to the color (alpha is like opacity )
+          color: ProjectColor.baseColor.withValues(alpha: 0.2),
           alignment: Alignment.bottomCenter,
           child: Text('${character.name ?? 'UNKNOWN'}'
             ,style:TextStyle(fontSize: 16 ,

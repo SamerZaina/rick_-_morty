@@ -1,10 +1,10 @@
 import 'package:breaking_series/business_logic/cubit/character_cubit.dart';
 import 'package:breaking_series/constant/project_colors.dart';
+import 'package:breaking_series/data/models/character.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/models/character.dart';
 import '../widgets/character_item.dart';
 class CharactersScreen extends StatefulWidget {
   const CharactersScreen({super.key});
@@ -14,6 +14,38 @@ class CharactersScreen extends StatefulWidget {
 }
 
 class _CharactersScreenState extends State<CharactersScreen> {
+  late List<Character> allCharacter;
+  late List<Character> searchForCharacter  ;
+  // this is tell the status right now ,are searching now or not ?
+  bool isSearch = false ;
+  // this controller for search
+  final _searchTextController = TextEditingController();
+
+  Widget _searchBuilderField(){
+    return TextField(
+      controller: _searchTextController,
+      cursorColor: ProjectColor.thirdColor,
+      decoration: InputDecoration(
+        hintText: "Find a character ...",
+        helperStyle: TextStyle(
+          color: ProjectColor.fourthColor,
+          fontSize: 18
+        ),
+      ),
+
+      // here we specify the character that you search about
+      onChanged: (searchedCharacter){
+        /// TODO later we stop here
+
+        addSearchedForItemsToSearchedList(searchedCharacter);
+      },
+    );
+  }
+  void addSearchedForItemsToSearchedList(String searchedCharacter){
+
+  }
+
+
 
   @override
    void initState()  {
@@ -29,6 +61,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
 
   @override
   Widget build(BuildContext context) {
+
       return  Scaffold(
       appBar: AppBar(
       backgroundColor: ProjectColor.baseColor,
