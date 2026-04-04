@@ -15,7 +15,7 @@ class CharactersScreen extends StatefulWidget {
 
 class _CharactersScreenState extends State<CharactersScreen> {
   late List<Character> allCharacter;
-  late List<Character> _searchForCharacter  ;
+   List<Character> _searchForCharacter = [] ;
   // this is tell the status right now ,are searching now or not ?
   bool _isSearch = false ;
   // this controller for search
@@ -138,6 +138,8 @@ class _CharactersScreenState extends State<CharactersScreen> {
   }
 
 
+
+
   @override
    void initState()  {
     // TODO: implement initState
@@ -183,34 +185,51 @@ class _CharactersScreenState extends State<CharactersScreen> {
                     child: Text("No Characters Found"),
                   );
                 }
-                return SingleChildScrollView(
-                  child: Container(
-                    color: ProjectColor.secondColor,
-                    child: Column(
-                      children: [
-                        GridView.builder(
-                          itemCount: _searchTextController.text.isEmpty ? allCharacters.length
-                            : _searchForCharacter.length,
-                          shrinkWrap: true,
-                          physics: const ClampingScrollPhysics(),
-                          padding: EdgeInsets.zero,
-                          itemBuilder: (context , index){
-                            return CharacterItem(
-                              character: _searchTextController.text.isEmpty
-                                  ? allCharacters[index]
-                                  : _searchForCharacter[index],
-                            );
-                          },
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                              childAspectRatio: 0.70,
-                              crossAxisSpacing: 1,
-                              mainAxisSpacing: 1
-                            ))
-                      ],
-                    ),
-                  ),
-                );
+               if(_isSearch && _searchForCharacter.isEmpty){
+                 return Center(
+                   child: Column(
+                     mainAxisAlignment: MainAxisAlignment.center,
+                     children: [
+                       Image.asset("assets/images/noCharacterFounded.gif"),
+                       Text("No Characters Founded" ,
+                       style: TextStyle(
+                         color: ProjectColor.fourthColor
+                       ),)
+                     ],
+                   ),
+                 );
+               }else{
+                 return SingleChildScrollView(
+                   child: Container(
+                     color: ProjectColor.secondColor,
+                     child: Column(
+                       children: [
+                         GridView.builder(
+                             itemCount: _searchTextController.text.isEmpty ? allCharacters.length
+                                 : _searchForCharacter.length,
+                             shrinkWrap: true,
+                             physics: const ClampingScrollPhysics(),
+                             padding: EdgeInsets.zero,
+                             itemBuilder: (context , index){
+
+                               return CharacterItem(
+                                 character: _searchTextController.text.isEmpty
+                                     ? allCharacters[index]
+                                     : _searchForCharacter[index],
+                               );
+
+                             },
+                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                 crossAxisCount: 2,
+                                 childAspectRatio: 0.70,
+                                 crossAxisSpacing: 1,
+                                 mainAxisSpacing: 1
+                             ))
+                       ],
+                     ),
+                   ),
+                 );
+               }
 
               }else if(state is CharactersError){
                 return Center(
