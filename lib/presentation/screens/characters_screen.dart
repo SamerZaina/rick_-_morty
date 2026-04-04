@@ -15,36 +15,127 @@ class CharactersScreen extends StatefulWidget {
 
 class _CharactersScreenState extends State<CharactersScreen> {
   late List<Character> allCharacter;
-  late List<Character> searchForCharacter  ;
+  late List<Character> _searchForCharacter  ;
   // this is tell the status right now ,are searching now or not ?
-  bool isSearch = false ;
+  bool _isSearch = false ;
   // this controller for search
   final _searchTextController = TextEditingController();
 
-  Widget _searchBuilderField(){
+  Widget _buildSearchField(){
     return TextField(
       controller: _searchTextController,
       cursorColor: ProjectColor.thirdColor,
+      style: TextStyle(
+        color: ProjectColor.fourthColor,
+        fontSize: 18
+      ),
       decoration: InputDecoration(
         hintText: "Find a character ...",
+        border: InputBorder.none,
+        hintStyle: TextStyle(
+          fontSize: 18,
+          color: ProjectColor.fourthColor
+        ),
         helperStyle: TextStyle(
-          color: ProjectColor.fourthColor,
+          color: ProjectColor.thirdColor,
           fontSize: 18
         ),
+
       ),
 
       // here we specify the character that you search about
+      // when you change any thing in the textField ( like you write/delete any
+      // character ), so it will react toward that .
       onChanged: (searchedCharacter){
-        /// TODO later we stop here
-
         addSearchedForItemsToSearchedList(searchedCharacter);
+
       },
     );
   }
+  //
   void addSearchedForItemsToSearchedList(String searchedCharacter){
 
+    // searchForCharacter -> return all character that the user search for it
+    // that by filter the character depends on the character that the user
+    // search for it (the input in search field)
+    //  allCharacter.where -> find from this list (iterate char by char), where
+    // the char (to lowercase to flexible with user input) start with the char
+    // that the user input .
+      _searchForCharacter = allCharacter.where(
+              (character) => character.name!.
+              toLowerCase().startsWith(searchedCharacter)).toList();
+      setState(() {
+        _isSearch = true ;
+      });
   }
 
+  List<Widget> _buildAppBarActions() {
+
+    if(_isSearch){
+      return [
+        IconButton(onPressed: (){
+          _clearSearch() ;
+          // as we said in the _startSearch , we build new context (navigate  to
+          // new one , when we start search ) , so below we pop the current widget
+          // so the back button will disappear , and the original bar will returned
+          Navigator.pop(context);
+        }, icon: Icon(
+          Icons.clear,
+          color: ProjectColor.thirdColor,
+        ))
+      ];
+    }else{
+      return [
+        IconButton(onPressed: _startSearch,
+            icon: Icon(
+          Icons.search,
+          color: ProjectColor.thirdColor,
+        ))
+      ];
+    }
+  }
+
+  // when you press on search button ,it create backbutton (it seem like i enter
+  // to new widget context)
+  void _startSearch(){
+    if(!_isSearch){
+      ModalRoute.of(context)!.addLocalHistoryEntry(
+          LocalHistoryEntry(
+              onRemove: _stopSearch
+          )
+      ) ;
+    }
+    setState(() {
+      _isSearch = true;
+    });
+  }
+
+  void _stopSearch(){
+    _clearSearch();
+
+    setState(() {
+      _isSearch = false ;
+    });
+  }
+
+  // This method for clear the data in the search ,depends on the controller
+  void _clearSearch(){
+    setState(() {
+      _searchTextController.clear();
+    });
+  }
+
+  Widget _buildAppBarTitle(){
+    return  Text(
+      'Characters',
+      style: TextStyle(
+        color: ProjectColor.fourthColor,
+        fontWeight: FontWeight.bold,
+
+      ),
+    );
+
+  }
 
 
   @override
@@ -63,16 +154,13 @@ class _CharactersScreenState extends State<CharactersScreen> {
   Widget build(BuildContext context) {
 
       return  Scaffold(
+        backgroundColor: ProjectColor.secondColor,
       appBar: AppBar(
+        leading: _isSearch ? BackButton(color:ProjectColor.thirdColor) : null,
       backgroundColor: ProjectColor.baseColor,
-        title: Text(
-          'Characters',
-          style: TextStyle(
-            color: ProjectColor.fourthColor,
-            fontWeight: FontWeight.bold,
-
-          ),
-        ),
+        // the two shapes of the app bar title that expected
+        title: _isSearch ? _buildSearchField() : _buildAppBarTitle(),
+        actions: _buildAppBarActions()
       ),
         // here after above provide the cubit , we build the bloc
         // at the accurate place that affected of the bloc
@@ -86,6 +174,10 @@ class _CharactersScreenState extends State<CharactersScreen> {
                 // we give it the value of List (state).characters ,which the
                 // state has it as we learn before .
                 final allCharacters = (state).characters ;
+                // we give the allCharacters which initilize in the class above
+                // to the allCharacters given by the state of the Cubit
+                // we do that in the aim of using it in the search for some char
+                this.allCharacter = allCharacters;
                 if (allCharacters.isEmpty) {
                   return Center(
                     child: Text("No Characters Found"),
@@ -97,12 +189,17 @@ class _CharactersScreenState extends State<CharactersScreen> {
                     child: Column(
                       children: [
                         GridView.builder(
-                          itemCount: allCharacters.length,
+                          itemCount: _searchTextController.text.isEmpty ? allCharacters.length
+                            : _searchForCharacter.length,
                           shrinkWrap: true,
                           physics: const ClampingScrollPhysics(),
                           padding: EdgeInsets.zero,
                           itemBuilder: (context , index){
-                            return CharacterItem(character: allCharacters[index],);
+                            return CharacterItem(
+                              character: _searchTextController.text.isEmpty
+                                  ? allCharacters[index]
+                                  : _searchForCharacter[index],
+                            );
                           },
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
