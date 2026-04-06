@@ -14,7 +14,7 @@ class CharactersScreen extends StatefulWidget {
 }
 
 class _CharactersScreenState extends State<CharactersScreen> {
-  late List<Character> allCharacter;
+  late List<Character> allCharacters;
    List<Character> _searchForCharacter = [] ;
   // this is tell the status right now ,are searching now or not ?
   bool _isSearch = false ;
@@ -61,7 +61,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
     //  allCharacter.where -> find from this list (iterate char by char), where
     // the char (to lowercase to flexible with user input) start with the char
     // that the user input .
-      _searchForCharacter = allCharacter.where(
+      _searchForCharacter = allCharacters.where(
               (character) => character.name!.
               toLowerCase().startsWith(searchedCharacter)).toList();
       setState(() {
@@ -175,11 +175,11 @@ class _CharactersScreenState extends State<CharactersScreen> {
                 // allCharacters in init so every part of project is know it
                 // we give it the value of List (state).characters ,which the
                 // state has it as we learn before .
-                final allCharacters = (state).characters ;
+                 allCharacters = (state).characters ;
                 // we give the allCharacters which initilize in the class above
                 // to the allCharacters given by the state of the Cubit
                 // we do that in the aim of using it in the search for some char
-                this.allCharacter = allCharacters;
+                //this.allCharacter = allCharacters;
                 if (allCharacters.isEmpty) {
                   return Center(
                     child: Text("No Characters Found"),

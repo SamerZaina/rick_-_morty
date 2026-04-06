@@ -3,9 +3,12 @@ import 'package:breaking_series/business_logic/cubit/character_cubit.dart';
 import 'package:breaking_series/constant/strings.dart';
 import 'package:breaking_series/data/api_services/character_api_services.dart';
 import 'package:breaking_series/data/repository/characters_repository.dart';
+import 'package:breaking_series/presentation/screens/characters_details.dart';
 import 'package:breaking_series/presentation/screens/characters_screen.dart';
 import 'package:flutter/material.dart' ;
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'data/models/character.dart';
 class AppRouter{
 
   // we make two instance of Repo & Cubit as we need them later 
@@ -38,7 +41,10 @@ class AppRouter{
             );
 
         case characterDetails :
-          return MaterialPageRoute(builder: (_) => CharactersScreen() );
+          // this line code for pass the argument to the characterDetails screen
+          final selectedCharacter = settings.arguments as Character ;
+          return MaterialPageRoute(builder: (_) =>
+              CharactersDetails(character: selectedCharacter) );
       }
   }
 }
