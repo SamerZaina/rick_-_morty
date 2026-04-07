@@ -1,9 +1,16 @@
 
 # 🧪 Rick & Morty Flutter App (BLoC / Cubit)
 
+
 <p align="center">
-  <img src="assets/images/rick&morty.jpeg" alt="Rick & Morty Cover" width="700"/>
+  <img src="assets/images/cover.png" width="800"/>
 </p>
+
+<p align="center">
+  <img src="assets/images/rick&morty.jpeg" width="600"/>
+</p>
+
+A complete Flutter learning project...
 
 A complete **Flutter learning project** that demonstrates how to build a **scalable and production-ready application** using **BLoC/Cubit**, Clean Architecture, and a real API.
 
@@ -262,6 +269,14 @@ Computer Engineer | Flutter Developer
 
 ---
 
+## 📖 Full Course & Detailed Explanation
+
+For a complete step-by-step explanation of this project (from basics to advanced concepts), check the full guide:
+
+🔗 https://hackmd.io/@wpo3bmzzTHevehZ2sWivjw/categories/bloc-flutter?utm_source=overview&utm_medium=team-switcher
+
+---
+
 ## ⭐ Support
 
-If you found this project helpful, consider giving it a ⭐ on GitHub!
+If you found this project helpful, consider giving it a ⭐ on GitHub! 
