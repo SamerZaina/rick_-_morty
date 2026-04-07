@@ -268,7 +268,7 @@ For a complete step-by-step explanation of this project (from basics to advanced
 ---
 ## ✍️ Author
 
-**Samer Alaa Abu Zaina**
+**Samer Alaa Abu Zaina** - 
 Computer Engineer | Flutter Developer
 
 ---
