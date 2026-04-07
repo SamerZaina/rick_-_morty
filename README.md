@@ -259,21 +259,17 @@ flutter run
 
 ---
 
-## ✍️ Author
-
-**Samer Alaa Abu Zaina**
-Computer Engineer | Flutter Developer
-
-🔗 GitHub:
-[https://github.com/SamerZaina](https://github.com/SamerZaina)
-
----
-
 ## 📖 Full Course & Detailed Explanation
 
 For a complete step-by-step explanation of this project (from basics to advanced concepts), check the full guide:
 
 🔗 https://hackmd.io/@wpo3bmzzTHevehZ2sWivjw/categories/bloc-flutter?utm_source=overview&utm_medium=team-switcher
+
+---
+## ✍️ Author
+
+**Samer Alaa Abu Zaina**
+Computer Engineer | Flutter Developer
 
 ---
 
