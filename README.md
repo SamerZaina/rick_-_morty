@@ -6,16 +6,16 @@
   <img src="assets/images/cover.png" width="800"/>
 </p>
 
-<p align="center">
-  <img src="assets/images/rick&morty.jpeg" width="600"/>
-</p>
+
 
 A complete Flutter learning project...
 
 A complete **Flutter learning project** that demonstrates how to build a **scalable and production-ready application** using **BLoC/Cubit**, Clean Architecture, and a real API.
 
 This project walks through the full journey of building a Flutter app — from state management basics to advanced UI and performance techniques — using the **Rick & Morty API**.
-
+<p align="center">
+  <img src="assets/images/rick&morty.jpeg" width="600"/>
+</p>
 ---
 
 ## 🚀 Overview
