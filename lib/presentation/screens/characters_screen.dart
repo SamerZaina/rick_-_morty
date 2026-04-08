@@ -4,6 +4,7 @@ import 'package:breaking_series/data/models/character.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_offline/flutter_offline.dart';
 
 import '../widgets/character_item.dart';
 class CharactersScreen extends StatefulWidget {
@@ -52,6 +53,107 @@ class _CharactersScreenState extends State<CharactersScreen> {
       },
     );
   }
+
+  Widget buildBlocWidget(){
+   return  BlocBuilder<CharactersCubit,CharactersState>(
+       builder: (context, state){
+         print("state $state");
+         // we make desions depends on the states we made in
+         // Cubit state class
+         if(state is CharacterLoaded){
+           // allCharacters in init so every part of project is know it
+           // we give it the value of List (state).characters ,which the
+           // state has it as we learn before .
+           allCharacters = (state).characters ;
+           // we give the allCharacters which initilize in the class above
+           // to the allCharacters given by the state of the Cubit
+           // we do that in the aim of using it in the search for some char
+           //this.allCharacter = allCharacters;
+           if (allCharacters.isEmpty) {
+             return Center(
+               child: Text("No Characters Found"),
+             );
+           }
+           if(_isSearch && _searchForCharacter.isEmpty){
+             return Center(
+               child: Column(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: [
+                   Image.asset("assets/images/noCharacterFounded.gif"),
+                   Text("No Characters Founded" ,
+                     style: TextStyle(
+                         color: ProjectColor.fourthColor
+                     ),)
+                 ],
+               ),
+             );
+           }else{
+             return SingleChildScrollView(
+               child: Container(
+                 color: ProjectColor.secondColor,
+                 child: Column(
+                   children: [
+                     GridView.builder(
+                         itemCount: _searchTextController.text.isEmpty ? allCharacters.length
+                             : _searchForCharacter.length,
+                         shrinkWrap: true,
+                         physics: const ClampingScrollPhysics(),
+                         padding: EdgeInsets.zero,
+                         itemBuilder: (context , index){
+
+                           return CharacterItem(
+                             character: _searchTextController.text.isEmpty
+                                 ? allCharacters[index]
+                                 : _searchForCharacter[index],
+                           );
+
+                         },
+                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                             crossAxisCount: 2,
+                             childAspectRatio: 0.70,
+                             crossAxisSpacing: 1,
+                             mainAxisSpacing: 1
+                         ))
+                   ],
+                 ),
+               ),
+             );
+           }
+
+         }else if(state is CharactersError){
+           return Center(
+             child:Column(
+               crossAxisAlignment: CrossAxisAlignment.center,
+               mainAxisAlignment: MainAxisAlignment.center,
+               children: [
+                 Image.asset('assets/images/noInternet.png',) ,
+                 Text("No Connection" ,
+                   style: TextStyle(
+                       fontSize: 24,
+                       color: ProjectColor.baseColor
+                   ),),
+                 Text("Check your internet connections" ,
+                   style: TextStyle(
+                       fontSize: 18,
+                       color: ProjectColor.baseColor
+                   ),)
+               ],
+             ),
+           );
+         }
+
+         else{
+           return Center(
+             child: CircularProgressIndicator(
+               color: ProjectColor.secondColor,
+             ),
+           );
+         }
+
+       }
+   );
+  }
+
   //
   void addSearchedForItemsToSearchedList(String searchedCharacter){
 
@@ -155,115 +257,59 @@ class _CharactersScreenState extends State<CharactersScreen> {
   @override
   Widget build(BuildContext context) {
 
-      return  Scaffold(
+      return    Scaffold(
         backgroundColor: ProjectColor.secondColor,
-      appBar: AppBar(
-        leading: _isSearch ? BackButton(color:ProjectColor.thirdColor) : null,
-      backgroundColor: ProjectColor.baseColor,
-        // the two shapes of the app bar title that expected
-        title: _isSearch ? _buildSearchField() : _buildAppBarTitle(),
-        actions: _buildAppBarActions()
-      ),
+        appBar: AppBar(
+            leading: _isSearch ? BackButton(color:ProjectColor.thirdColor) : null,
+            backgroundColor: ProjectColor.baseColor,
+            // the two shapes of the app bar title that expected
+            title: _isSearch ? _buildSearchField() : _buildAppBarTitle(),
+            actions: _buildAppBarActions()
+        ),
         // here after above provide the cubit , we build the bloc
         // at the accurate place that affected of the bloc
-        body: BlocBuilder<CharactersCubit,CharactersState>(
-            builder: (context, state){
-              print("state $state");
-              // we make desions depends on the states we made in
-              // Cubit state class
-              if(state is CharacterLoaded){
-                // allCharacters in init so every part of project is know it
-                // we give it the value of List (state).characters ,which the
-                // state has it as we learn before .
-                 allCharacters = (state).characters ;
-                // we give the allCharacters which initilize in the class above
-                // to the allCharacters given by the state of the Cubit
-                // we do that in the aim of using it in the search for some char
-                //this.allCharacter = allCharacters;
-                if (allCharacters.isEmpty) {
-                  return Center(
-                    child: Text("No Characters Found"),
-                  );
-                }
-               if(_isSearch && _searchForCharacter.isEmpty){
-                 return Center(
-                   child: Column(
-                     mainAxisAlignment: MainAxisAlignment.center,
-                     children: [
-                       Image.asset("assets/images/noCharacterFounded.gif"),
-                       Text("No Characters Founded" ,
-                       style: TextStyle(
-                         color: ProjectColor.fourthColor
-                       ),)
-                     ],
-                   ),
-                 );
-               }else{
-                 return SingleChildScrollView(
-                   child: Container(
-                     color: ProjectColor.secondColor,
-                     child: Column(
-                       children: [
-                         GridView.builder(
-                             itemCount: _searchTextController.text.isEmpty ? allCharacters.length
-                                 : _searchForCharacter.length,
-                             shrinkWrap: true,
-                             physics: const ClampingScrollPhysics(),
-                             padding: EdgeInsets.zero,
-                             itemBuilder: (context , index){
-
-                               return CharacterItem(
-                                 character: _searchTextController.text.isEmpty
-                                     ? allCharacters[index]
-                                     : _searchForCharacter[index],
-                               );
-
-                             },
-                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                 crossAxisCount: 2,
-                                 childAspectRatio: 0.70,
-                                 crossAxisSpacing: 1,
-                                 mainAxisSpacing: 1
-                             ))
-                       ],
-                     ),
-                   ),
-                 );
-               }
-
-              }else if(state is CharactersError){
-                return Center(
-                  child:Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset('assets/images/noInternet.png',) ,
-                      Text("No Connection" ,
-                        style: TextStyle(
-                            fontSize: 24,
-                            color: ProjectColor.baseColor
-                        ),),
-                      Text("Check your internet connections" ,
+        body: OfflineBuilder(
+          child:  Center(
+            child: Text("data"),
+          ),
+          
+          connectivityBuilder: (
+              BuildContext context,
+              List<ConnectivityResult> connectivity,
+              Widget child,
+              ) {
+            final bool connected = !connectivity.contains(ConnectivityResult.none);
+            if(connected){
+              return buildBlocWidget() ;
+            }else {
+              return Center(
+                child:Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset('assets/images/noInternet.png',) ,
+                    Text("No Connection" ,
                       style: TextStyle(
-                        fontSize: 18,
-                        color: ProjectColor.baseColor
+                          fontSize: 24,
+                          color: ProjectColor.fourthColor
+                      ),),
+                    Text("Check your internet connections" ,
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: ProjectColor.fourthColor
                       ),)
-                    ],
-                  ),
-                );
-              }
-
-              else{
-                return Center(
-                  child: CircularProgressIndicator(
-                    color: ProjectColor.secondColor,
-                  ),
-                );
-              }
-
+                  ],
+                ),
+              );
             }
-            ),
+          }
+        )
 
-    );
+
+      );
   }
+
+
 }
+
+
