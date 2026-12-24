@@ -1,5 +1,5 @@
-name: breaking_series
-description: "A new Flutter project."
+name: rick_and_morty
+description: "Browse and search Rick and Morty characters with Flutter and Cubit."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

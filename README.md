@@ -10,7 +10,7 @@
 
 A complete Flutter learning project...
 
-A complete **Flutter learning project** that demonstrates how to build a **scalable and production-ready application** using **BLoC/Cubit**, Clean Architecture, and a real API.
+A complete **Flutter learning project** that demonstrates how to build a **scalable application** using **Cubit**, Clean Architecture, and a real API.
 
 This project walks through the full journey of building a Flutter app — from state management basics to advanced UI and performance techniques — using the **Rick & Morty API**.
 <p align="center">
@@ -96,26 +96,8 @@ User Action → Cubit Method → Emit State → UI Rebuild
 
 ## 🧩 Key Components Used
 
-* **BlocProvider** → Provides Cubit to widget tree
-* **BlocBuilder** → Rebuilds UI when state changes
-* **BlocListener** → Handles side effects (navigation, dialogs)
-* **BlocConsumer** → Combines builder + listener
-
-Important concept:
-
-If you navigate to another screen and need the same Cubit instance, use:
-
-```dart
-BlocProvider.value(
-  value: context.read<CharactersCubit>(),
-  child: NewScreen(),
-)
-```
-
-This ensures:
-
-* ✅ State is preserved
-* ❌ No new instance is created
+* **BlocProvider** → Creates the Cubit and provides it to the screen
+* **BlocBuilder** → Rebuilds the UI when the state changes
 
 ---
 
@@ -139,61 +121,19 @@ Why this API?
 
 ## 🔄 Data Handling
 
-The **Repository** acts as a bridge between API and Cubit:
+The **Repository** sits between the API service and the Cubit. A failed request
+is not swallowed: the Cubit turns it into an error state with a **Retry** button.
 
-* Fetches data from API
-* Converts it into models
-* Returns clean data
+States: Initial, Loading, Loaded, Error.
 
-Cubit then:
-
-* Processes the data
-* Handles errors
-* Emits states
-
-States used:
-
-* Initial
-* Loaded (success)
-* Error
-
----
-
-## 🎨 UI Behavior
-
-The UI is fully **state-driven**:
-
-* Shows loading indicator while fetching data
-* Displays characters when loaded
-* Shows error message when something fails
-
-UI never fetches data directly — it only listens to Cubit.
+Characters load page by page as you scroll.
 
 ---
 
 ## 🔍 Search Feature
 
-The search feature is implemented **inside the UI layer**.
-
-Why?
-
-* Data is already loaded
-* No need for extra API calls
-* Faster performance
-
-Behavior:
-
-* Real-time filtering while typing
-* Case-insensitive search
-* Dynamic UI updates
-
-Example logic:
-
-```dart
-character.name!
-  .toLowerCase()
-  .contains(searchText.toLowerCase())
-```
+Search runs on the API (`?name=`), so it covers **all** characters and ignores
+letter case. Typing is debounced to avoid a request per keystroke.
 
 ---
 
@@ -218,33 +158,29 @@ Navigation is done using **Named Routes**, and data is passed directly between s
 
 ## 🔥 Best Practices Applied
 
-* Clean Architecture separation
-* State-driven UI
-* Reusable widgets
-* Proper BlocProvider placement
-* Efficient UI rebuilds
-* Error handling in Cubit
-* No direct API calls in UI
+* Layered architecture and state-driven UI
+* No direct API calls in the UI
+* Unit and widget tests, run by GitHub Actions
 
 ---
 
 ## 🛠️ Technologies
 
-* Flutter
-* Dart
+* Flutter & Dart
 * flutter_bloc
 * Dio
-* Equatable
+* flutter_offline
 
 ---
 
 ## ▶️ Getting Started
 
 ```bash
-git clone https://github.com/SamerZaina/your-repo.git
-cd your-repo
+git clone https://github.com/SamerZaina/rick_-_morty.git
+cd rick_-_morty
 flutter pub get
 flutter run
+flutter test
 ```
 
 ---
