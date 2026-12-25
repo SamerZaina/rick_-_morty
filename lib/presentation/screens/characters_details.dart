@@ -1,9 +1,9 @@
-import 'package:breaking_series/constant/project_colors.dart';
-import 'package:breaking_series/presentation/widgets/character_info.dart';
+import '../../constant/project_colors.dart';
+import '../widgets/character_info.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/character.dart';
-import '../widgets/build_Silver_App.dart';
+import '../widgets/sliver_app_bar.dart';
 class CharactersDetails extends StatelessWidget {
 
   final Character character ;
@@ -46,19 +46,19 @@ class CharactersDetails extends StatelessWidget {
 
                       characterInfo("ID: ", "${character.id}"),
                       buildDivider(350),
-                      characterInfo("Species: ", "${character.species}"),
+                      characterInfo("Species: ", character.species),
                       buildDivider(300),
-                      characterInfo("Status: ", "${character.status}"),
+                      characterInfo("Status: ", character.status),
                       buildDivider(310),
-                      characterInfo("Location: ", "${character.location?.name}"),
+                      characterInfo("Location: ", character.locationName),
                       buildDivider(290),
-                      characterInfo("Origin: ", "${character.origin?.name}"),
+                      characterInfo("Origin: ", character.originName),
                       buildDivider(315),
-                      characterInfo("Gender: ", "${character.gender}"),
+                      characterInfo("Gender: ", character.gender),
                       buildDivider(305),
-                      characterInfo("Type: ", character.type!.isEmpty ? "No type" : "${character.type}"),
+                      characterInfo("Type: ", character.type.isEmpty ? "No type" : character.type),
                       buildDivider(325),
-                      characterInfo("Created: ", "${character.created}".substring(0,9)),
+                      characterInfo("Created: ", character.created.split("T").first),
                       buildDivider(300),
 
 

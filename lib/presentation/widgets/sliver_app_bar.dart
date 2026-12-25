@@ -18,7 +18,7 @@ Widget buildSilverAppBar({required Character character}){
     flexibleSpace: FlexibleSpaceBar(
       centerTitle: true,
       title: Text(
-        character.name!,
+        character.name,
         style: TextStyle(
             color: ProjectColor.secondColor,
             backgroundColor:
@@ -29,10 +29,12 @@ Widget buildSilverAppBar({required Character character}){
       ),
       // we put the background through Hero to implement the animation to the image
       background: Hero(
-          tag: character.id!,
+          tag: character.id,
           child:Image.network(
-            character.image! ,
+            character.image ,
             fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) =>
+                Image.asset('assets/images/userNotFound.png'),
           )
       ),
     ),

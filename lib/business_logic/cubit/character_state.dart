@@ -1,28 +1,34 @@
 part of 'character_cubit.dart';
 
-// In this class we specify the states that we have in the projects
-// for example , when it's loaded this is state
-// every state in this class must extends thr CharacterState class
-
-
-// this abstract class that have one job -> tell you which class is state class
 @immutable
-abstract class CharactersState {}
-
-class CharactersInitial extends CharactersState {}
-
-
-//This class after loaded the charaters , so that mean we should have list of Characters
-class CharacterLoaded extends CharactersState {
-  final List<Character> characters ;
-
-  CharacterLoaded(this.characters);
+sealed class CharactersState {
+  const CharactersState();
 }
 
-class CharactersError extends CharactersState {
+final class CharactersInitial extends CharactersState {
+  const CharactersInitial();
+}
+
+final class CharactersLoading extends CharactersState {
+  const CharactersLoading();
+}
+
+final class CharactersLoaded extends CharactersState {
+  const CharactersLoaded(
+    this.characters, {
+    required this.hasMore,
+    this.isLoadingMore = false,
+    this.loadMoreFailed = false,
+  });
+
+  final List<Character> characters;
+  final bool hasMore;
+  final bool isLoadingMore;
+  final bool loadMoreFailed;
+}
+
+final class CharactersError extends CharactersState {
+  const CharactersError(this.message);
+
   final String message;
-
-  CharactersError(this.message);
 }
-
-

@@ -1,36 +1,67 @@
-import 'package:bloc/bloc.dart';
-import 'package:breaking_series/data/repository/characters_repository.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart' show immutable;
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/character.dart';
+import '../../data/repository/characters_repository.dart';
 
 part 'character_state.dart';
 
 class CharactersCubit extends Cubit<CharactersState> {
+  CharactersCubit(this._repository) : super(const CharactersInitial());
 
-  // The Cubit will deal with repository , so we need instance of the repo to get the
-  // data we needed .
-  final CharactersRepository charactersRepository ;
+  final CharactersRepository _repository;
 
+  String _query = '';
+  int _nextPage = 1;
 
-  CharactersCubit(this.charactersRepository) : super(CharactersInitial());
+  /// Grows with every new list, so late responses for an old one are ignored.
+  int _generation = 0;
 
-  // Why it's not Future ?
-  // because the data store in repository , we will not wait ti fetch them
-   void getAllCharacter()  {
-    // We need to get all characters from the repo
-    // then we need -> start the state that related to load all charaters
-    // as we know before , this state after get all characters , that exactly
-    // what we do below , we get all char then start it (emit like we start it )
-     charactersRepository.getAllCharacters().then((characters){
-        emit(CharacterLoaded(characters));
-    }).catchError((erorr){
-      emit(CharactersError("Connection error"));
-      print("Cubit Error : $erorr");
-    });
-
+  Future<void> search(String query) async {
+    final trimmed = query.trim();
+    if (trimmed == _query) return;
+    _query = trimmed;
+    await loadFirstPage();
   }
 
+  Future<void> loadFirstPage() async {
+    final generation = ++_generation;
+    emit(const CharactersLoading());
+    try {
+      final page = await _repository.getCharacters(1, name: _query);
+      if (isClosed || generation != _generation) return;
+      _nextPage = 2;
+      emit(CharactersLoaded(page.characters, hasMore: page.hasMore));
+    } catch (error, stackTrace) {
+      if (isClosed || generation != _generation) return;
+      addError(error, stackTrace);
+      emit(const CharactersError('Check your internet connection'));
+    }
+  }
 
+  Future<void> loadNextPage() async {
+    final current = state;
+    if (current is! CharactersLoaded ||
+        !current.hasMore ||
+        current.isLoadingMore) {
+      return;
+    }
+    final generation = _generation;
+    emit(CharactersLoaded(current.characters,
+        hasMore: true, isLoadingMore: true));
+    try {
+      final page = await _repository.getCharacters(_nextPage, name: _query);
+      if (isClosed || generation != _generation) return;
+      _nextPage++;
+      emit(CharactersLoaded(
+        [...current.characters, ...page.characters],
+        hasMore: page.hasMore,
+      ));
+    } catch (error, stackTrace) {
+      if (isClosed || generation != _generation) return;
+      addError(error, stackTrace);
+      emit(CharactersLoaded(current.characters,
+          hasMore: true, loadMoreFailed: true));
+    }
+  }
 }
-

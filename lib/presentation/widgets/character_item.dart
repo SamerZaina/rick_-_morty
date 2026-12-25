@@ -1,5 +1,5 @@
-import 'package:breaking_series/constant/project_colors.dart';
-import 'package:breaking_series/data/models/character.dart';
+import '../../constant/project_colors.dart';
+import '../../data/models/character.dart';
 import 'package:flutter/material.dart';
 
 import '../../constant/strings.dart';
@@ -7,7 +7,7 @@ import '../../constant/strings.dart';
 class CharacterItem extends StatelessWidget {
   final Character character ;
 
-  const CharacterItem({Key? key , required this.character}) : super(key: key);
+  const CharacterItem({super.key, required this.character});
 
 
 
@@ -26,23 +26,25 @@ class CharacterItem extends StatelessWidget {
       // we put onTap feature to the GridTile , to go to detailed screen
       child: InkWell(
         // when click -> push characterDetails screen and also pass the argument character
-        onTap: ()=> Navigator.pushNamed(context, characterDetails
+        onTap: ()=> Navigator.pushNamed(context, characterDetailsRoute
             , arguments: character),
         // Hero is widget used when you add animation when navigate from screen
         // to another screen , depends on tag (unique ID )
         child: Hero(
           
-          tag: character.id!,
+          tag: character.id,
           child: GridTile(
               child: Container(
                 color: ProjectColor.thirdColor,
-                child: (character.image != null && character.image!.isNotEmpty) ?
+                child: character.image.isNotEmpty ?
                     FadeInImage.assetNetwork(
                       width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.contain,
                         placeholder: 'assets/images/loading.gif',
-                        image: character.image!
+                        image: character.image,
+                        imageErrorBuilder: (_, __, ___) =>
+                            Image.asset('assets/images/userNotFound.png'),
                     ) :
                     Image.asset("assets/images/userNotFound.png")
 
@@ -59,7 +61,7 @@ class CharacterItem extends StatelessWidget {
               // provide more control to the color (alpha is like opacity )
               color: ProjectColor.baseColor.withValues(alpha: 0.2),
               alignment: Alignment.bottomCenter,
-              child: Text('${character.name ?? 'UNKNOWN'}'
+              child: Text(character.name
                 ,style:TextStyle(fontSize: 16 ,
                 color: ProjectColor.secondColor
                 ) ,
