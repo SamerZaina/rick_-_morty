@@ -10,8 +10,11 @@ import 'presentation/screens/characters_details.dart';
 import 'presentation/screens/characters_screen.dart';
 
 class AppRouter {
-  final CharactersRepository _repository =
-      CharactersRepository(CharactersApiService());
+  AppRouter({CharactersRepository? repository})
+      : _repository =
+            repository ?? CharactersRepository(CharactersApiService());
+
+  final CharactersRepository _repository;
 
   Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
