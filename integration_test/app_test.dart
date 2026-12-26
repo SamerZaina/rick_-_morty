@@ -96,7 +96,7 @@ void main() {
         .element(find.byType(CharactersBody))
         .read<CharactersCubit>()
         .state;
-    List<String> names() => switch (state()) {
+    List<String> names() => find.byType(CharactersBody).evaluate().isEmpty ? const [] : switch (state()) {
           CharactersLoaded(:final characters) =>
             characters.map((c) => c.name).toList(),
           _ => const [],
