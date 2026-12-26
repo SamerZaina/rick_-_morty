@@ -201,6 +201,8 @@ For a complete step-by-step explanation of this project (from basics to advanced
 
 🔗 https://hackmd.io/@wpo3bmzzTHevehZ2sWivjw/categories/bloc-flutter?utm_source=overview&utm_medium=team-switcher
 
+The series notes compare against the original code, available on the [`original-series-code`](https://github.com/SamerZaina/rick_-_morty/tree/original-series-code) branch.
+
 ---
 ## ✍️ Author
 
